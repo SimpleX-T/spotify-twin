@@ -111,6 +111,10 @@ export async function ensureDbReady(): Promise<LibSQLDatabase<typeof schema>> {
     const client = getClient();
     initPromise = (async () => {
       await client.execute("PRAGMA foreign_keys = ON;");
+      if (getDbUrl().startsWith("file:")) {
+        await client.execute("PRAGMA journal_mode = WAL;");
+        await client.execute("PRAGMA busy_timeout = 5000;");
+      }
       for (const sql of INIT_STATEMENTS) {
         await client.execute(sql);
       }
