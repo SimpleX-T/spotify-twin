@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: doppel-spotify-twin
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      # Optional: set Turso credentials for persistent SQLite across redeploys/spin-downs
+      # - key: TURSO_DATABASE_URL
+      #   sync: false
+      # - key: TURSO_AUTH_TOKEN
+      #   sync: false
+      # Optional: Resend API key for email match alerts
+      # - key: RESEND_API_KEY
+      #   sync: false

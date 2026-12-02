@@ -1,0 +1,67 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: #0a0b09;
+}
+
+/* Very quiet, moody forest-green vignette */
+.vignetteTopLeft {
+  position: absolute;
+  top: -22%;
+  left: -18%;
+  width: 56vw;
+  height: 56vw;
+  max-width: 680px;
+  max-height: 680px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(50, 88, 28, 0.26) 0%,
+    rgba(28, 52, 16, 0.1) 46%,
+    transparent 74%
+  );
+  filter: blur(80px);
+}
+
+.vignetteRight {
+  position: absolute;
+  top: 28%;
+  right: -22%;
+  width: 48vw;
+  height: 60vh;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(40, 72, 22, 0.2) 0%,
+    transparent 72%
+  );
+  filter: blur(84px);
+}
+
+.vignetteHorizon {
+  position: absolute;
+  bottom: -28%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90vw;
+  height: 36vh;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    rgba(82, 74, 34, 0.15) 0%,
+    transparent 72%
+  );
+  filter: blur(72px);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}

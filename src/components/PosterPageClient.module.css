@@ -1,0 +1,86 @@
+.page {
+  padding-top: 36px;
+  padding-bottom: 56px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 348px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.posterCol {
+  display: flex;
+  justify-content: center;
+}
+
+.infoCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.infoCol h1 {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.08;
+}
+
+.lead {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.62;
+  max-width: 52ch;
+}
+
+.lead strong {
+  color: var(--text-primary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.reportRow {
+  margin-top: 8px;
+  width: 100%;
+}
+
+.reportLink {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+}
+
+.reportLink:hover {
+  color: var(--danger);
+}
+
+.reportForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 500px;
+}
+
+.reportForm input {
+  flex: 1 1 220px;
+}
+
+.reportedNote {
+  font-size: 0.82rem;
+  color: var(--thermal-cyan);
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

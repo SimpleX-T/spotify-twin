@@ -1,0 +1,392 @@
+.page {
+  padding-top: 28px;
+  padding-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.progressBar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.progressSeg {
+  background: transparent;
+  border: none;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0;
+}
+
+.progressSeg:disabled {
+  cursor: default;
+}
+
+.segTrack {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.segFill {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--lime);
+  transition: width 0.3s ease;
+}
+
+.segActive .segFill {
+  width: 100%;
+}
+
+.segLabel {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.segCurrent .segLabel {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 348px);
+  gap: 32px;
+  align-items: start;
+}
+
+.storyPane {
+  min-width: 0;
+}
+
+.storyCard {
+  padding: 28px;
+  border-radius: 20px;
+  background: #111310;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.storyCard h1,
+.storyCard h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.12;
+}
+
+.lead {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.lead strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.importBox {
+  padding: 14px;
+  border-radius: 14px;
+  background: #0c0e0b;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.linkRow {
+  display: flex;
+  gap: 8px;
+}
+
+.linkRow input {
+  flex: 1;
+  min-width: 0;
+}
+
+.orRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.uploadLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-bright);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.uploadLabel:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.hiddenFile {
+  display: none;
+}
+
+.ocrBar {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.ocrBar > div {
+  height: 100%;
+  background: var(--lime);
+  transition: width 0.2s ease;
+}
+
+.statusOk {
+  font-size: 0.82rem;
+  color: var(--thermal-cyan);
+}
+
+.statusErr {
+  font-size: 0.82rem;
+  color: var(--danger);
+  margin-top: 4px;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fullSpan {
+  grid-column: 1 / -1;
+}
+
+.splitSelect {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.handshakeBox {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(127, 212, 201, 0.06);
+  border: 1px solid rgba(127, 212, 201, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.handshakeBox span {
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--thermal-cyan);
+}
+
+.handshakeBox strong {
+  font-size: 1.04rem;
+  color: var(--text-primary);
+}
+
+.handshakeBox small {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.zodiacBanner {
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #0d0f0c;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.zodiacBanner span.fontMono {
+  display: block;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+.zodiacBanner strong {
+  font-size: 1.2rem;
+  color: var(--lime);
+}
+
+.rolloverPill {
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(127, 212, 201, 0.08);
+  border: 1px solid rgba(127, 212, 201, 0.24);
+  color: var(--thermal-cyan);
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.slotPill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: #0d0f0c;
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: all 0.14s ease;
+}
+
+.slotPill:hover {
+  border-color: var(--border-bright);
+  color: var(--text-primary);
+}
+
+.slotPillActive {
+  background: var(--lime);
+  border-color: transparent;
+  color: #0b0d09;
+  font-weight: 600;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.labelRow .fieldLabel {
+  margin-bottom: 0;
+}
+
+.checkInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.adultGate {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #0d0f0c;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.adultGate strong {
+  color: var(--text-primary);
+}
+
+.adultGate input {
+  margin-top: 3px;
+  accent-color: var(--lime);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.navRow {
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hintText {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.scanningCard {
+  align-items: center;
+  text-align: center;
+  padding: 56px 28px;
+}
+
+.previewPane {
+  min-width: 0;
+}
+
+.previewSticky {
+  position: sticky;
+  top: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.previewCaption {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .previewSticky {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .storyCard {
+    padding: 20px;
+  }
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+  .linkRow {
+    flex-direction: column;
+  }
+}

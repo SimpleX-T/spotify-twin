@@ -1,0 +1,64 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.aura {
+  position: absolute;
+  inset: -7%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 20deg,
+    rgba(244, 146, 192, 0.72),
+    rgba(242, 192, 125, 0.68),
+    rgba(205, 235, 132, 0.68),
+    rgba(118, 218, 206, 0.72),
+    rgba(165, 148, 236, 0.68),
+    rgba(244, 146, 192, 0.72)
+  );
+  filter: blur(11px);
+  opacity: 0.52;
+  animation: subtlePulse 5s ease-in-out infinite;
+}
+
+.auraSpin {
+  animation: ringSpin 4s linear infinite;
+  opacity: 0.72;
+}
+
+.ringBorder {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 130deg,
+    #f29ac4,
+    #f2d59c,
+    #cbe988,
+    #86dfd4,
+    #b7a2ef,
+    #f29ac4
+  );
+}
+
+.innerVoid {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #161814 0%, #090a08 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.svg {
+  width: 84%;
+  height: 84%;
+}
